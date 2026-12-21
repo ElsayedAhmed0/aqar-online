@@ -1121,11 +1121,15 @@ export default function AdminPage() {
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
                       {paginatedListings.map((listing) => (
                         <div key={listing.id} className="bento-card bg-aura-card rounded-3xl overflow-hidden border border-aura-border">
-                          <div className="relative h-44 md:h-48 overflow-hidden">
+                          <a
+                            href={`/${locale}/properties/${listing.id}`}
+                            target="_blank"
+                            className="block relative h-44 md:h-48 overflow-hidden cursor-pointer"
+                          >
                             <img src={listing.images?.[0] || "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600&q=80"} alt={listing.title_en} className="w-full h-full object-cover img-hover" />
                             <div className="absolute bottom-3 left-3 px-3 py-1.5 rounded-xl bg-black/50 backdrop-blur-sm text-white text-xs md:text-sm font-medium">{formatPrice(listing.price)}</div>
                             <span className={`absolute top-3 right-3 px-3 py-1 rounded-full border text-[10px] font-medium ${statusConfig[listing.status].cls}`}>{isAr ? statusConfig[listing.status].ar : statusConfig[listing.status].en}</span>
-                          </div>
+                          </a>
                           <div className="p-4 md:p-5">
                             <span className="text-[10px] text-aura-muted bg-aura-canvas px-2 py-0.5 rounded-full border border-aura-border mb-1 inline-block">
                               # {(listing as any).listing_number || "-"}

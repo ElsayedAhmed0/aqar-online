@@ -62,8 +62,12 @@ export default function MyListingCard({
   return (
     <div className="bento-card bg-aura-card rounded-3xl overflow-hidden border border-aura-border group">
 
-      {/* الصورة */}
-      <div className="relative h-44 sm:h-48 overflow-hidden">
+      {/* الصورة (ضغطة تفتح صفحة الإعلان) */}
+      <a
+        href={`/${locale}/properties/${listing.id}`}
+        aria-label={isAr ? `عرض تفاصيل ${listing.title_ar}` : `View details of ${listing.title_en}`}
+        className="block relative h-44 sm:h-48 overflow-hidden cursor-pointer"
+      >
         <img
           src={listing.img || listing.images?.[0] || "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600&q=80"}
           alt={listing.title_en}
@@ -105,7 +109,7 @@ export default function MyListingCard({
         <div className="absolute bottom-3 left-3 px-3 py-1.5 rounded-xl bg-black/50 backdrop-blur-sm text-white text-xs sm:text-sm font-medium">
           {formatPrice(listing.price)}
         </div>
-      </div>
+      </a>
 
       {/* المحتوى */}
       <div className="p-4 sm:p-5">
@@ -159,14 +163,15 @@ export default function MyListingCard({
           </div>
         )}
         {/* التاريخ والأزرار */}
-      
+
         <div className="flex items-center justify-between mt-4 pt-3 border-t border-aura-border">
           <span className="text-[10px] text-aura-muted">
             {isAr ? "أُرسل في" : "Submitted"} {formatDate(listing.createdAt)}
           </span>
           <div className="flex items-center gap-1">
-            
-             <a href={`/${locale}/edit-listing/${listing.id}`}
+
+            <a
+              href={`/${locale}/edit-listing/${listing.id}`}
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs text-aura-accent hover:bg-aura-accent/10 transition-all duration-300"
             >
               <HiOutlinePencilSquare className="w-3.5 h-3.5" />

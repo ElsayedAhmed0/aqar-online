@@ -84,10 +84,8 @@ const { id, locale } = await params;
   if (!property) notFound();
 
   const ninetyDaysAgo = new Date(Date.now() - 90 * 24 * 60 * 60 * 1000);
-  if (PACKAGES_SYSTEM_ENABLED) {
-    const isExpired = property.archived || new Date(property.cycle_start_at || property.created_at) < ninetyDaysAgo;
-    if (isExpired) notFound();
-  }
+  // الإعلان اللي عدّى 90 يوم يفضل يفتح، والمؤرشف بس هو اللي يطلع 404
+  if (PACKAGES_SYSTEM_ENABLED && property.archived) notFound();
 
   await supabase.rpc("increment_listing_views", { listing_id: id });
 
